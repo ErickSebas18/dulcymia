@@ -16,25 +16,25 @@ const Header = () => {
               href="#products"
               className="transition-colors hover:text-primary"
             >
-              Products
+              Productos
             </Link>
             <Link
               href="#promotions"
               className="transition-colors hover:text-primary"
             >
-              Promotions
+              Promociones
             </Link>
             <Link
-              href="#recommender"
+              href="#combo-builder"
               className="transition-colors hover:text-primary"
             >
-              AI Recommender
+              Arma tu Combo
             </Link>
           </nav>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
           <Button asChild>
-            <Link href="#products">Order Now</Link>
+            <Link href="#products">Ordenar Ahora</Link>
           </Button>
         </div>
       </div>

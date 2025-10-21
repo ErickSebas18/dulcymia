@@ -1,0 +1,131 @@
+'use client';
+
+import { useState } from 'react';
+import { products, type Product } from '@/lib/data';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import Image from 'next/image';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Separator } from '@/components/ui/separator';
+import { PackagePlus, ShoppingCart } from 'lucide-react';
+
+const BuildACombo = () => {
+  const [selectedProducts, setSelectedProducts] = useState<Product[]>([]);
+  const [total, setTotal] = useState(0);
+
+  const handleProductSelect = (product: Product, isSelected: boolean) => {
+    let newSelectedProducts;
+    if (isSelected) {
+      newSelectedProducts = [...selectedProducts, product];
+    } else {
+      newSelectedProducts = selectedProducts.filter((p) => p.id !== product.id);
+    }
+    setSelectedProducts(newSelectedProducts);
+    
+    const newTotal = newSelectedProducts.reduce((sum, p) => {
+      return sum + parseFloat(p.price.replace('$', ''));
+    }, 0);
+    setTotal(newTotal);
+  };
+
+  const isProductSelected = (productId: string) => {
+    return selectedProducts.some(p => p.id === productId);
+  }
+
+  return (
+    <section id="combo-builder" className="w-full py-12 md:py-24 lg:py-32 bg-accent/20">
+      <div className="container grid items-center justify-center gap-8 px-4 md:px-6 lg:grid-cols-2 lg:gap-16">
+        <div className="space-y-4">
+          <div className="inline-block rounded-lg bg-primary px-3 py-1 text-sm text-primary-foreground">
+            Personalizable
+          </div>
+          <h2 className="text-3xl font-bold font-headline tracking-tighter sm:text-4xl md:text-5xl">
+            Arma tu Propio Combo
+          </h2>
+          <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed">
+            Elige tus snacks favoritos de nuestra selección y crea la combinación perfecta para satisfacer tus antojos.
+          </p>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Elige tus Snacks</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ScrollArea className="h-72">
+                <div className="space-y-4">
+                  {products.map((product) => (
+                    <div
+                      key={product.id}
+                      className="flex items-center justify-between p-2 rounded-lg hover:bg-background transition-colors"
+                    >
+                      <div className="flex items-center gap-4">
+                        <Image
+                            src={product.imageUrl}
+                            alt={product.name}
+                            width={40}
+                            height={40}
+                            className="rounded-md object-cover"
+                        />
+                        <div>
+                            <p className="font-medium">{product.name}</p>
+                            <p className="text-sm text-muted-foreground">{product.price}</p>
+                        </div>
+                      </div>
+                      <Checkbox
+                        id={`product-${product.id}`}
+                        checked={isProductSelected(product.id)}
+                        onCheckedChange={(checked) => handleProductSelect(product, !!checked)}
+                        aria-label={`Select ${product.name}`}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </ScrollArea>
+            </CardContent>
+          </Card>
+        </div>
+        
+        <div className="flex items-center justify-center min-h-[400px]">
+            <Card className="w-full max-w-md shadow-2xl">
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-primary">
+                        <PackagePlus className="h-6 w-6"/>
+                        Tu Combo
+                    </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    {selectedProducts.length > 0 ? (
+                        <ScrollArea className="h-48">
+                            <ul className="space-y-2">
+                                {selectedProducts.map(p => (
+                                    <li key={p.id} className="flex justify-between items-center text-sm">
+                                        <span>{p.name}</span>
+                                        <span className="font-mono">{p.price}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </ScrollArea>
+                    ) : (
+                        <div className="text-center text-muted-foreground py-10">
+                            <p>Tus snacks seleccionados aparecerán aquí.</p>
+                        </div>
+                    )}
+                    <Separator />
+                    <div className="flex justify-between items-center text-xl font-bold">
+                        <span>Total:</span>
+                        <span className="font-mono text-primary">${total.toFixed(2)}</span>
+                    </div>
+                    <Button size="lg" className="w-full mt-4" disabled={selectedProducts.length === 0}>
+                        <ShoppingCart className="mr-2"/>
+                        Añadir al Carrito
+                    </Button>
+                </CardContent>
+            </Card>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default BuildACombo;

@@ -1,7 +1,7 @@
 import Hero from '@/components/landing/Hero';
 import Promotions from '@/components/landing/Promotions';
 import ProductCatalog from '@/components/landing/ProductCatalog';
-import AiSnackRecommender from '@/components/landing/AiSnackRecommender';
+import BuildACombo from '@/components/landing/BuildACombo';
 
 export default function HomePage() {
   return (
@@ -9,7 +9,7 @@ export default function HomePage() {
       <Hero />
       <Promotions />
       <ProductCatalog />
-      <AiSnackRecommender />
+      <BuildACombo />
     </>
   );
 }
