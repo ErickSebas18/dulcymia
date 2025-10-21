@@ -1,3 +1,70 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A vibrant assortment of various snacks on a table.",
+      "imageUrl": "https://images.unsplash.com/photo-1666854859107-a14fbb69059a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzbmFjayUyMGFzc29ydG1lbnR8ZW58MHx8fHwxNzYxMDA4Mjg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "snack assortment"
+    },
+    {
+      "id": "chips",
+      "description": "Crispy salted potato chips in a bowl.",
+      "imageUrl": "https://images.unsplash.com/photo-1688217170693-e821c6e18d72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwb3RhdG8lMjBjaGlwc3xlbnwwfHx8fDE3NjA5Njg4ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "potato chips"
+    },
+    {
+      "id": "pretzels",
+      "description": "Salty baked pretzels.",
+      "imageUrl": "https://images.unsplash.com/photo-1605140430839-06d31d6e097e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzYWx0eSUyMHByZXR6ZWxzfGVufDB8fHx8MTc2MTAwODI4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "salty pretzels"
+    },
+    {
+      "id": "popcorn",
+      "description": "Buttered popcorn in a classic striped bucket.",
+      "imageUrl": "https://images.unsplash.com/photo-1629415945513-419adbc78cb3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxidXR0ZXJlZCUyMHBvcGNvcm58ZW58MHx8fHwxNzYxMDA4Mjg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "buttered popcorn"
+    },
+    {
+      "id": "cookies",
+      "description": "Chocolate chip cookies fresh from the oven.",
+      "imageUrl": "https://images.unsplash.com/photo-1611945007935-925b09ddcf1b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjaG9jb2xhdGUlMjBjb29raWVzfGVufDB8fHx8MTc2MDk2ODM2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chocolate cookies"
+    },
+    {
+      "id": "gummy-bears",
+      "description": "A colorful handful of gummy bears.",
+      "imageUrl": "https://images.unsplash.com/photo-1675437440584-4a1395ec9f04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxndW1teSUyMGJlYXJzfGVufDB8fHx8MTc2MDk0NTM0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gummy bears"
+    },
+    {
+      "id": "cupcake",
+      "description": "A vanilla cupcake with colorful sprinkles.",
+      "imageUrl": "https://images.unsplash.com/photo-1690584176775-473b462e4c50?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dmFuaWxsYSUyMGN1cGNha2V8ZW58MHx8fHwxNzYwOTk0NDI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vanilla cupcake"
+    },
+    {
+      "id": "nuts-mix",
+      "description": "A healthy mix of almonds, walnuts, and cashews.",
+      "imageUrl": "https://images.unsplash.com/photo-1671981200629-014c03829abb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtaXhlZCUyMG51dHN8ZW58MHx8fHwxNzYwOTE2MjEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mixed nuts"
+    },
+    {
+      "id": "chocolate-bar",
+      "description": "A rich dark chocolate bar.",
+      "imageUrl": "https://images.unsplash.com/photo-1523035274455-b2e5c6d5c2e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXJrJTIwY2hvY29sYXRlfGVufDB8fHx8MTc2MDkzNzEzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dark chocolate"
+    },
+    {
+      "id": "promo-1",
+      "description": "Special offer on family size snack packs.",
+      "imageUrl": "https://images.unsplash.com/photo-1556906360-2626c8d0b59b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzbmFjayUyMHNhbGV8ZW58MHx8fHwxNzYxMDA4Mjg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "snack sale"
+    },
+    {
+      "id": "promo-2",
+      "description": "Buy one get one free on all sweet treats.",
+      "imageUrl": "https://images.unsplash.com/photo-1635712388945-710b32b68679?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3dlZXQlMjB0cmVhdHN8ZW58MHx8fHwxNzYxMDA4Mjg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sweet treats"
+    }
+  ]
 }
