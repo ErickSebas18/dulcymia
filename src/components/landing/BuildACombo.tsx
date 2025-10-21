@@ -4,33 +4,48 @@ import { useState } from 'react';
 import { products, type Product } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
 import Image from 'next/image';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { PackagePlus, ShoppingCart } from 'lucide-react';
+import { PackagePlus, ShoppingCart, Plus, Minus } from 'lucide-react';
+
+type ComboItem = Product & { quantity: number };
 
 const BuildACombo = () => {
-  const [selectedProducts, setSelectedProducts] = useState<Product[]>([]);
+  const [selectedProducts, setSelectedProducts] = useState<ComboItem[]>([]);
   const [total, setTotal] = useState(0);
 
-  const handleProductSelect = (product: Product, isSelected: boolean) => {
-    let newSelectedProducts;
-    if (isSelected) {
-      newSelectedProducts = [...selectedProducts, product];
-    } else {
-      newSelectedProducts = selectedProducts.filter((p) => p.id !== product.id);
-    }
-    setSelectedProducts(newSelectedProducts);
-    
-    const newTotal = newSelectedProducts.reduce((sum, p) => {
-      return sum + parseFloat(p.price.replace('$', ''));
+  const calculateTotal = (items: ComboItem[]) => {
+    const newTotal = items.reduce((sum, item) => {
+      return sum + parseFloat(item.price.replace('$', '')) * item.quantity;
     }, 0);
     setTotal(newTotal);
   };
+  
+  const handleQuantityChange = (product: Product, quantity: number) => {
+    const newQuantity = Math.max(0, quantity);
+    let newSelectedProducts = [...selectedProducts];
+    const existingProductIndex = newSelectedProducts.findIndex(p => p.id === product.id);
 
-  const isProductSelected = (productId: string) => {
-    return selectedProducts.some(p => p.id === productId);
+    if (newQuantity > 0) {
+      if (existingProductIndex !== -1) {
+        newSelectedProducts[existingProductIndex].quantity = newQuantity;
+      } else {
+        newSelectedProducts.push({ ...product, quantity: newQuantity });
+      }
+    } else {
+      if (existingProductIndex !== -1) {
+        newSelectedProducts.splice(existingProductIndex, 1);
+      }
+    }
+
+    setSelectedProducts(newSelectedProducts);
+    calculateTotal(newSelectedProducts);
+  };
+
+  const getProductQuantity = (productId: string) => {
+    return selectedProducts.find(p => p.id === productId)?.quantity || 0;
   }
 
   return (
@@ -57,7 +72,7 @@ const BuildACombo = () => {
                   {products.map((product) => (
                     <div
                       key={product.id}
-                      className="flex items-center justify-between p-2 rounded-lg hover:bg-background transition-colors"
+                      className="flex items-center justify-between p-2 rounded-lg"
                     >
                       <div className="flex items-center gap-4">
                         <Image
@@ -72,12 +87,34 @@ const BuildACombo = () => {
                             <p className="text-sm text-muted-foreground">{product.price}</p>
                         </div>
                       </div>
-                      <Checkbox
-                        id={`product-${product.id}`}
-                        checked={isProductSelected(product.id)}
-                        onCheckedChange={(checked) => handleProductSelect(product, !!checked)}
-                        aria-label={`Select ${product.name}`}
-                      />
+                      <div className="flex items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-8 w-8"
+                          onClick={() => handleQuantityChange(product, getProductQuantity(product.id) - 1)}
+                        >
+                          <Minus className="h-4 w-4" />
+                          <span className="sr-only">Disminuir cantidad</span>
+                        </Button>
+                        <Input
+                          type="number"
+                          className="w-14 h-8 text-center"
+                          value={getProductQuantity(product.id)}
+                          onChange={(e) => handleQuantityChange(product, parseInt(e.target.value) || 0)}
+                          aria-label={`${product.name} quantity`}
+                          min="0"
+                        />
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          className="h-8 w-8"
+                          onClick={() => handleQuantityChange(product, getProductQuantity(product.id) + 1)}
+                        >
+                          <Plus className="h-4 w-4" />
+                          <span className="sr-only">Aumentar cantidad</span>
+                        </Button>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -98,10 +135,11 @@ const BuildACombo = () => {
                     {selectedProducts.length > 0 ? (
                         <ScrollArea className="h-48">
                             <ul className="space-y-2">
-                                {selectedProducts.map(p => (
-                                    <li key={p.id} className="flex justify-between items-center text-sm">
-                                        <span>{p.name}</span>
-                                        <span className="font-mono">{p.price}</span>
+                                {selectedProducts.map(item => (
+                                    <li key={item.id} className="grid grid-cols-3 items-center text-sm gap-2">
+                                        <span className="col-span-1 truncate">{item.name}</span>
+                                        <span className="col-span-1 font-mono text-center">x{item.quantity} ({item.price})</span>
+                                        <span className="col-span-1 font-mono text-right">${(parseFloat(item.price.replace('$', '')) * item.quantity).toFixed(2)}</span>
                                     </li>
                                 ))}
                             </ul>
