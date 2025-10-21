@@ -9,6 +9,7 @@ import Image from 'next/image';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { PackagePlus, ShoppingCart, Plus, Minus } from 'lucide-react';
+import Link from 'next/link';
 
 type ComboItem = Product & { quantity: number };
 
@@ -47,6 +48,18 @@ const BuildACombo = () => {
   const getProductQuantity = (productId: string) => {
     return selectedProducts.find(p => p.id === productId)?.quantity || 0;
   }
+
+  const generateWhatsAppMessage = () => {
+    const header = "¡Hola! Quiero ordenar mi propio combo:\n\n";
+    const items = selectedProducts.map(item => `- ${item.name} (x${item.quantity})`).join('\n');
+    const footer = `\n\n*Total: $${total.toFixed(2)}*`;
+    const message = header + items + footer;
+    return encodeURIComponent(message);
+  }
+
+  const whatsappNumber = "1234567890"; // Reemplaza con tu número de WhatsApp
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${generateWhatsAppMessage()}`;
+
 
   return (
     <section id="combo-builder" className="w-full py-12 md:py-24 lg:py-32 bg-accent/20">
@@ -154,9 +167,11 @@ const BuildACombo = () => {
                         <span>Total:</span>
                         <span className="font-mono text-primary">${total.toFixed(2)}</span>
                     </div>
-                    <Button size="lg" className="w-full mt-4" disabled={selectedProducts.length === 0}>
-                        <ShoppingCart className="mr-2"/>
-                        Añadir al Carrito
+                    <Button size="lg" className="w-full mt-4" disabled={selectedProducts.length === 0} asChild>
+                        <Link href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                            <ShoppingCart className="mr-2"/>
+                            Añadir al Carrito
+                        </Link>
                     </Button>
                 </CardContent>
             </Card>
