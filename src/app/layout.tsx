@@ -2,13 +2,12 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import WhatsappButton from '@/components/layout/WhatsappButton';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'SnackWave',
-  description: 'Delicious sweet and savory snacks for every occasion.',
+  title: 'DULCYMIA - Bocaditos de Sal y de Dulce',
+  description: 'Deliciosos bocaditos para todo tipo de evento. ',
   icons: {
     icon: '/favicon.ico',
   },
@@ -41,7 +40,6 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
         </div>
-        <WhatsappButton />
         <Toaster />
       </body>
     </html>

@@ -9,7 +9,7 @@ const Header = () => {
         <div className="mr-4 flex items-center">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Cookie className="h-6 w-6 text-primary" />
-            <span className="font-bold sm:inline-block">SnackWave</span>
+            <span className="font-bold sm:inline-block">DULCYMIA</span>
           </Link>
           <nav className="hidden space-x-6 text-sm font-medium md:flex">
             <Link
@@ -22,7 +22,7 @@ const Header = () => {
               href="#promotions"
               className="transition-colors hover:text-primary"
             >
-              Promociones
+              Nuestras Promociones
             </Link>
             <Link
               href="#combo-builder"
