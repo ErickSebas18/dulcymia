@@ -1,69 +1,91 @@
 'use client';
 
-import { useState } from 'react';
-import { products, type Product } from '@/lib/data';
+import { useEffect, useState } from 'react';
+import { products, type Promotion, type Product } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import Image from 'next/image';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { PackagePlus, ShoppingCart, Plus, Minus } from 'lucide-react';
+import { PackagePlus, ShoppingCart, Plus, Minus, Tag} from 'lucide-react';
 import Link from 'next/link';
 
-type ComboItem = Product & { quantity: number };
+export type ComboItem = (Product & {quantity: number; type: 'product'}) | (Promotion & {quantity: number; type: 'promotion'});
 
-const BuildACombo = () => {
-  const [selectedProducts, setSelectedProducts] = useState<ComboItem[]>([]);
+interface BuildAComboProps {
+  cartItems: ComboItem[];
+  setCartItems: React.Dispatch<React.SetStateAction<ComboItem[]>>;
+}
+
+const BuildACombo = ({cartItems, setCartItems}: BuildAComboProps) => {
   const [total, setTotal] = useState(0);
 
-  const calculateTotal = (items: ComboItem[]) => {
-    const newTotal = items.reduce((sum, item) => {
-      return sum + parseFloat(item.price.replace('$', '')) * item.quantity;
-    }, 0);
-    setTotal(newTotal);
-  };
-  
+  useEffect(() => {
+    const calcularTotal = (items: ComboItem[]) => {
+      const newTotal = items.reduce((sum, item) => {
+        if(item.type === 'product' && item.price) {
+          return sum + parseFloat(item.price.replace('$', '')) * item.quantity;
+        }
+        return sum;
+      }, 0);
+      setTotal(newTotal);
+    };
+    calcularTotal(cartItems);
+  }, [cartItems]);
+
   const handleQuantityChange = (product: Product, quantity: number) => {
     const newQuantity = Math.max(0, quantity);
-    let newSelectedProducts = [...selectedProducts];
-    const existingProductIndex = newSelectedProducts.findIndex(p => p.id === product.id);
+    let newCartItems = [...cartItems];
+    const existingProductIndex = newCartItems.findIndex(p => p.id === product.id && p.type === 'product');
 
-    if (newQuantity > 0) {
-      if (existingProductIndex !== -1) {
-        newSelectedProducts[existingProductIndex].quantity = newQuantity;
+    if(newQuantity > 0) {
+      if(existingProductIndex !== -1) {
+        const existingItem = newCartItems[existingProductIndex];
+        if(existingItem.type === 'product') {
+          (newCartItems[existingProductIndex] as Product & {quantity: number}).quantity = newQuantity;
+        }
       } else {
-        newSelectedProducts.push({ ...product, quantity: newQuantity });
+        newCartItems.push({...product, quantity: newQuantity, type: 'product'});
       }
     } else {
-      if (existingProductIndex !== -1) {
-        newSelectedProducts.splice(existingProductIndex, 1);
+      if(existingProductIndex !== -1) {
+        newCartItems.splice(existingProductIndex, 1);
       }
     }
 
-    setSelectedProducts(newSelectedProducts);
-    calculateTotal(newSelectedProducts);
+    setCartItems(newCartItems);
   };
 
   const getProductQuantity = (productId: string) => {
-    return selectedProducts.find(p => p.id === productId)?.quantity || 0;
+    const item = cartItems.find(p => p.id === productId && p.type === 'product');
+    return item ? item.quantity : 0;
   }
 
   const generateWhatsAppMessage = () => {
-    const header = "¡Hola! Quiero ordenar mi propio combo:\n\n";
-    const items = selectedProducts.map(item => `- ${item.name} (x${item.quantity})`).join('\n');
+    const header = "¡Hola! Quiero hacer un pedido:\n\n";
+    const productItems = cartItems.filter(item => item.type === 'product').map(item => `- ${item.name} (x${item.quantity})`).join('\n');
+    const promoItems = cartItems.filter(item => item.type === 'promotion'). map(item => `- Oferta: ${item.title}`).join('\n');
+
+    let message = header;
+    if(productItems.length > 0) {
+      message += "*Bocaditos:*\n" + productItems;
+    }
+    if(promoItems.length > 0){
+      message += "\n\n*Promociones Aplicadas:*\n" + promoItems;
+    }
+
     const footer = `\n\n*Total: $${total.toFixed(2)}*`;
-    const message = header + items + footer;
+    message += footer;
     return encodeURIComponent(message);
   }
 
-  const whatsappNumber = "1234567890"; // Reemplaza con tu número de WhatsApp
+  const whatsappNumber = "+593983558748"; // Reemplaza con tu número de WhatsApp
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${generateWhatsAppMessage()}`;
 
-
   return (
-    <section id="combo-builder" className="w-full py-12 md:py-24 lg:py-32 bg-accent/20">
-      <div className="container grid items-center justify-center gap-8 px-4 md:px-6 lg:grid-cols-2 lg:gap-16">
+    <section id="combo-builder" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/20">
+      <div className="container grid items-start justify-center gap-8 px-4 md:px-6 lg:grid-cols-2 lg:gap-16">
         <div className="space-y-4">
           <div className="inline-block rounded-lg bg-primary px-3 py-1 text-sm text-primary-foreground">
             Personalizable
@@ -72,10 +94,10 @@ const BuildACombo = () => {
             Arma tu Propio Combo
           </h2>
           <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed">
-            Elige tus snacks favoritos de nuestra selección y crea la combinación perfecta para satisfacer tus antojos.
+            Elige tus snacks y promociones favoritas para crear la combinación perfecta.
           </p>
 
-          <Card>
+          <Card className="bg-background/80 backdrop-blur-sm">
             <CardHeader>
               <CardTitle>Elige tus Snacks</CardTitle>
             </CardHeader>
@@ -136,8 +158,8 @@ const BuildACombo = () => {
           </Card>
         </div>
         
-        <div className="flex items-center justify-center min-h-[400px]">
-            <Card className="w-full max-w-md shadow-2xl">
+        <div className="flex items-center justify-center min-h-[400px] sticky top-24">
+            <Card className="w-full max-w-md shadow-2xl bg-background/80 backdrop-blur-sm">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-primary">
                         <PackagePlus className="h-6 w-6"/>
@@ -145,21 +167,33 @@ const BuildACombo = () => {
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                    {selectedProducts.length > 0 ? (
+                    {cartItems.length > 0 ? (
                         <ScrollArea className="h-48">
                             <ul className="space-y-2">
-                                {selectedProducts.map(item => (
-                                    <li key={item.id} className="grid grid-cols-3 items-center text-sm gap-2">
-                                        <span className="col-span-1 truncate">{item.name}</span>
-                                        <span className="col-span-1 font-mono text-center">x{item.quantity} ({item.price})</span>
-                                        <span className="col-span-1 font-mono text-right">${(parseFloat(item.price.replace('$', '')) * item.quantity).toFixed(2)}</span>
+                                {cartItems.map(item => (
+                                    <li key={`${item.type}-${item.id}`} className="grid grid-cols-[1fr,auto,auto] items-center text-sm gap-2">
+                                        {item.type === 'product' ? (
+                                            <>
+                                                <span className="truncate">{item.name}</span>
+                                                <span className="font-mono text-center">x{item.quantity} ({item.price})</span>
+                                                <span className="font-mono text-right">${(parseFloat(item.price.replace('$', '')) * item.quantity).toFixed(2)}</span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <span className="truncate flex items-center gap-2 col-span-2">
+                                                    <Tag className="h-4 w-4 text-primary"/>
+                                                    {item.title}
+                                                </span>
+                                                <span className="font-mono text-right text-primary">Oferta</span>
+                                            </>
+                                        )}
                                     </li>
                                 ))}
                             </ul>
                         </ScrollArea>
                     ) : (
                         <div className="text-center text-muted-foreground py-10">
-                            <p>Tus snacks seleccionados aparecerán aquí.</p>
+                            <p>Tus snacks y ofertas aparecerán aquí.</p>
                         </div>
                     )}
                     <Separator />
@@ -167,10 +201,10 @@ const BuildACombo = () => {
                         <span>Total:</span>
                         <span className="font-mono text-primary">${total.toFixed(2)}</span>
                     </div>
-                    <Button size="lg" className="w-full mt-4" disabled={selectedProducts.length === 0} asChild>
+                    <Button size="lg" className="w-full mt-4" disabled={cartItems.length === 0} asChild>
                         <Link href={whatsappLink} target="_blank" rel="noopener noreferrer">
                             <ShoppingCart className="mr-2"/>
-                            Añadir al Carrito
+                            Ordenar por WhatsApp
                         </Link>
                     </Button>
                 </CardContent>
@@ -179,6 +213,7 @@ const BuildACombo = () => {
       </div>
     </section>
   );
+
 };
 
 export default BuildACombo;
